@@ -4,7 +4,7 @@
 
 Private portfolio draft for review. Public release is pending owner approval.
 
-![Fictional architecture demonstration](screenshots/overview.png)
+![Fictional architecture demonstration](screenshots/english-overview.png)
 
 ## Business problem and contribution
 

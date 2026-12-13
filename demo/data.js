@@ -1,25 +1,25 @@
 window.DEMO = {
   "normal": {
-    "title": "Une demande devient un suivi",
-    "intro": "Une nouvelle date est proposée. Les preuves sont validées, puis une revue autorise son import.",
+    "title": "A request becomes a tracked item",
+    "intro": "A new date is proposed. Evidence is validated and a review authorises its import.",
     "trace": [
       {
-        "title": "Collecter et conserver les versions",
+        "title": "Collect and preserve versions",
         "state": "local",
-        "detail": "Sources simulées en lecture seule. Chaque observation garde son origine et sa couverture.",
+        "detail": "Simulated read-only sources. Every observation retains its origin and coverage.",
         "data": {
           "message": {
             "id": "msg-demo-01",
             "version": "version-demo-01",
-            "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+            "text": "For Studio A, could you move the session to 18 January?"
           },
           "calendar": {
             "date": "2027-01-16",
             "coverage": "partial",
-            "source": "Calendar fictif"
+            "source": "Fictional calendar"
           },
           "staff": {
-            "text": "Une équipe attend une confirmation.",
+            "text": "A team is waiting for confirmation.",
             "role": "internal_context_only"
           },
           "task_system": {
@@ -29,9 +29,9 @@ window.DEMO = {
         }
       },
       {
-        "title": "Préparer un paquet borné",
+        "title": "Prepare a bounded packet",
         "state": "local",
-        "detail": "Le moteur réel limite chaque paquet client à 5 messages modifiés, 5 sujets et 10 messages de contexte, avec un plafond de 80 000 caractères.",
+        "detail": "The actual engine limits each client packet to 5 changed messages, 5 subjects and 10 context messages, with an 80,000-character ceiling.",
         "data": {
           "id": "packet-demo-01",
           "data": {
@@ -43,7 +43,7 @@ window.DEMO = {
               {
                 "id": "msg-demo-01",
                 "version": "version-demo-01",
-                "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+                "text": "For Studio A, could you move the session to 18 January?"
               }
             ],
             "context": [],
@@ -56,19 +56,19 @@ window.DEMO = {
         }
       },
       {
-        "title": "Autoriser le contenu exact",
+        "title": "Authorise the exact content",
         "state": "review",
-        "detail": "Dans le système réel, l’autorisation lie paquet, prompt et schéma, expire et ne vaut que pour une invocation. Ici : étape illustrative, aucun accès réseau.",
+        "detail": "In the actual system, authorisation binds the packet, prompt and schema, expires and permits one invocation. This illustrative stage makes no network request.",
         "data": {
-          "packet_digest": "d039cc8b108deb548d1b399b7ff38b4341e6e739dcb8110d1d3ccb8f19a101af",
+          "packet_digest": "33c94b7e4f2d4a91c34e7c3441aac6136e963586ebe641a5e8e9a8687d8b0c93",
           "scope": "fictional-demo-only",
           "provider_call": false
         }
       },
       {
-        "title": "Examiner une réponse structurée",
+        "title": "Inspect a structured response",
         "state": "fixture",
-        "detail": "Réponse écrite pour cette démonstration, pas générée par un modèle. L’IA réelle intervient ici pour l’interprétation sémantique.",
+        "detail": "A prewritten demonstration response, not model-generated. Actual AI performs semantic interpretation at this stage.",
         "data": {
           "packet_id": "packet-demo-01",
           "client": "client-demo-a",
@@ -80,94 +80,94 @@ window.DEMO = {
               "new_subject_title": null,
               "facts": [
                 {
-                  "text": "Une nouvelle date est demandée.",
+                  "text": "A new date is requested.",
                   "evidence_id": "msg-demo-01",
-                  "quote": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?",
+                  "quote": "For Studio A, could you move the session to 18 January?",
                   "version": "version-demo-01"
                 }
               ],
-              "situation": "Demande de changement de date, à recouper.",
-              "proposed_next_step": "Comparer avec les observations applicatives puis faire arbitrer.",
+              "situation": "Date-change request requiring crosschecks.",
+              "proposed_next_step": "Compare with application observations, then request a decision.",
               "limits": [
-                "La demande ne prouve pas que le calendrier a été modifié."
+                "The request does not prove that the calendar was changed."
               ]
             }
           ]
         }
       },
       {
-        "title": "Vérifier les références",
+        "title": "Validate the references",
         "state": "validated",
-        "detail": "Exécution réelle du validateur extrait : couverture des messages, champs, identifiants, version et citation exacte. La justesse sémantique nécessite encore une revue.",
+        "detail": "The extracted validator actually runs: message coverage, fields, identifiers, versions and exact quotes. Semantic correctness still requires review.",
         "data": {
           "references_valid": true,
           "coverage_valid": true,
           "conclusions_status": "manual_semantic_review_required",
-          "response_hash": "27d3431ce344e62925cdd65d248be25f285019fade22e7814893f298c2abf4b5"
+          "response_hash": "41da0a34289424ec964e5bf684fce8553773b161b25a7d457a3687472c0201f5"
         }
       },
       {
-        "title": "Revoir avant import",
+        "title": "Review before import",
         "state": "review",
-        "detail": "Le format valide ne suffit pas : le rattachement et les conclusions sont revus. Cette étape est simulée dans la démo.",
+        "detail": "A valid format is insufficient: attribution and conclusions need review. This stage is simulated in the demo.",
         "data": {
           "semantic_review": "simulated",
           "attribution": "reviewed",
-          "human_followup": "Ouvert"
+          "human_followup": "Open"
         }
       },
       {
-        "title": "Importer avec un reçu",
+        "title": "Import with a receipt",
         "state": "local",
-        "detail": "Le moteur réel persiste résultat, reçu et reprise dans une transaction. Cette démo utilise un petit registre en mémoire.",
+        "detail": "The actual engine persists the result, receipt and checkpoint in one transaction. This demo uses a small in-memory registry.",
         "data": {
           "receipt": "receipt-demo-01",
           "records": 1,
-          "human_state": "Ouvert",
+          "human_state": "Open",
           "reopening_proposal": false
         }
       },
       {
-        "title": "Recouper et restituer",
+        "title": "Crosscheck and report",
         "state": "partial",
-        "detail": "Une demande ne prouve pas son exécution. La date observée reste distincte de la date demandée. La couverture partielle reste visible.",
+        "detail": "A request does not prove execution. Observed and requested dates remain distinct. Partial coverage stays visible.",
         "data": {
           "requested_date": "2027-01-18",
           "observed_date": "2027-01-16",
-          "control": "À vérifier — couverture partielle",
+          "control": "Needs review — partial coverage",
           "external_writes": 0,
-          "human_state": "Ouvert",
-          "content_stock": "Illustration seulement — pas de calcul de stock dans ce scénario",
+          "human_state": "Open",
+          "content_stock": "Illustration only — no stock calculation in this scenario",
           "work_delivery": "not_demonstrated"
         }
       }
     ],
-    "result": "Import unique et suivi à vérifier",
+    "result": "Single import; follow-up needs review",
     "imports": 1,
     "model_calls": 0,
     "simulated_responses": 1
   },
   "unchanged": {
-    "title": "Aucun changement",
-    "intro": "Les versions sont déjà traitées. Le registre reste consultable sans nouvelle analyse.",
+    "title": "No changes",
+    "intro": "These versions have already been processed. The registry remains readable without another analysis.",
     "trace": [
       {
-        "title": "Collecter et conserver les versions",
+        "title": "Collect and preserve versions",
         "state": "local",
-        "detail": "Sources simulées en lecture seule. Chaque observation garde son origine et sa couverture.",
+        "detail": "Simulated read-only sources. Every observation retains its origin and coverage.",
         "data": {
           "message": {
             "id": "msg-demo-01",
             "version": "version-demo-01",
-            "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+            "text": "For Studio A, could you move the session to 18 January?"
           },
           "calendar": {
             "date": "2027-01-16",
             "coverage": "partial",
-            "source": "Calendar fictif"
+            "source": "Fictional calendar"
           },
           "staff": {
-            "text": "Une équipe attend une confirmation.",
+            "text": "A team is waiting for confirmation.",
             "role": "internal_context_only"
           },
           "task_system": {
@@ -177,9 +177,9 @@ window.DEMO = {
         }
       },
       {
-        "title": "Comparer aux versions traitées",
+        "title": "Compare against processed versions",
         "state": "skipped",
-        "detail": "Aucune version nouvelle : aucun paquet à analyser. Une lecture locale reste possible.",
+        "detail": "No new version: no packet to analyse. Local reads remain available.",
         "data": {
           "changed_ids": [],
           "model_calls": 0,
@@ -187,32 +187,32 @@ window.DEMO = {
         }
       }
     ],
-    "result": "Aucune analyse nécessaire",
+    "result": "No analysis needed",
     "imports": 0,
     "model_calls": 0,
     "simulated_responses": 0
   },
   "citation": {
-    "title": "Citation inventée",
-    "intro": "La réponse fictive cite une phrase absente du message. Le validateur original la refuse.",
+    "title": "Invented quotation",
+    "intro": "The fictional response quotes text absent from the message. The original validator rejects it.",
     "trace": [
       {
-        "title": "Collecter et conserver les versions",
+        "title": "Collect and preserve versions",
         "state": "local",
-        "detail": "Sources simulées en lecture seule. Chaque observation garde son origine et sa couverture.",
+        "detail": "Simulated read-only sources. Every observation retains its origin and coverage.",
         "data": {
           "message": {
             "id": "msg-demo-01",
             "version": "version-demo-01",
-            "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+            "text": "For Studio A, could you move the session to 18 January?"
           },
           "calendar": {
             "date": "2027-01-16",
             "coverage": "partial",
-            "source": "Calendar fictif"
+            "source": "Fictional calendar"
           },
           "staff": {
-            "text": "Une équipe attend une confirmation.",
+            "text": "A team is waiting for confirmation.",
             "role": "internal_context_only"
           },
           "task_system": {
@@ -222,9 +222,9 @@ window.DEMO = {
         }
       },
       {
-        "title": "Préparer un paquet borné",
+        "title": "Prepare a bounded packet",
         "state": "local",
-        "detail": "Le moteur réel limite chaque paquet client à 5 messages modifiés, 5 sujets et 10 messages de contexte, avec un plafond de 80 000 caractères.",
+        "detail": "The actual engine limits each client packet to 5 changed messages, 5 subjects and 10 context messages, with an 80,000-character ceiling.",
         "data": {
           "id": "packet-demo-01",
           "data": {
@@ -236,7 +236,7 @@ window.DEMO = {
               {
                 "id": "msg-demo-01",
                 "version": "version-demo-01",
-                "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+                "text": "For Studio A, could you move the session to 18 January?"
               }
             ],
             "context": [],
@@ -249,19 +249,19 @@ window.DEMO = {
         }
       },
       {
-        "title": "Autoriser le contenu exact",
+        "title": "Authorise the exact content",
         "state": "review",
-        "detail": "Dans le système réel, l’autorisation lie paquet, prompt et schéma, expire et ne vaut que pour une invocation. Ici : étape illustrative, aucun accès réseau.",
+        "detail": "In the actual system, authorisation binds the packet, prompt and schema, expires and permits one invocation. This illustrative stage makes no network request.",
         "data": {
-          "packet_digest": "d039cc8b108deb548d1b399b7ff38b4341e6e739dcb8110d1d3ccb8f19a101af",
+          "packet_digest": "33c94b7e4f2d4a91c34e7c3441aac6136e963586ebe641a5e8e9a8687d8b0c93",
           "scope": "fictional-demo-only",
           "provider_call": false
         }
       },
       {
-        "title": "Examiner une réponse structurée",
+        "title": "Inspect a structured response",
         "state": "fixture",
-        "detail": "Réponse écrite pour cette démonstration, pas générée par un modèle. L’IA réelle intervient ici pour l’interprétation sémantique.",
+        "detail": "A prewritten demonstration response, not model-generated. Actual AI performs semantic interpretation at this stage.",
         "data": {
           "packet_id": "packet-demo-01",
           "client": "client-demo-a",
@@ -273,57 +273,57 @@ window.DEMO = {
               "new_subject_title": null,
               "facts": [
                 {
-                  "text": "Une nouvelle date est demandée.",
+                  "text": "A new date is requested.",
                   "evidence_id": "msg-demo-01",
-                  "quote": "La séance est définitivement confirmée.",
+                  "quote": "The session is definitely confirmed.",
                   "version": "version-demo-01"
                 }
               ],
-              "situation": "Demande de changement de date, à recouper.",
-              "proposed_next_step": "Comparer avec les observations applicatives puis faire arbitrer.",
+              "situation": "Date-change request requiring crosschecks.",
+              "proposed_next_step": "Compare with application observations, then request a decision.",
               "limits": [
-                "La demande ne prouve pas que le calendrier a été modifié."
+                "The request does not prove that the calendar was changed."
               ]
             }
           ]
         }
       },
       {
-        "title": "Bloquer la réponse",
+        "title": "Block the response",
         "state": "blocked",
-        "detail": "La citation ne correspond pas à la source. Aucun import ni point de reprise avancé.",
+        "detail": "The quote does not match the source. No import or checkpoint advancement.",
         "data": {
           "error": "Citation absent/ambiguous or wrong version",
           "new_imports": 0
         }
       }
     ],
-    "result": "Citation refusée",
+    "result": "Quotation rejected",
     "imports": 0,
     "model_calls": 0,
     "simulated_responses": 1
   },
   "ambiguous": {
-    "title": "Attribution ambiguë",
-    "intro": "Une demande sans rattachement démontré reste en attente, même si le format de réponse est correct.",
+    "title": "Ambiguous attribution",
+    "intro": "A request without proven attribution stays pending, even when its response format is valid.",
     "trace": [
       {
-        "title": "Collecter et conserver les versions",
+        "title": "Collect and preserve versions",
         "state": "local",
-        "detail": "Sources simulées en lecture seule. Chaque observation garde son origine et sa couverture.",
+        "detail": "Simulated read-only sources. Every observation retains its origin and coverage.",
         "data": {
           "message": {
             "id": "msg-demo-01",
             "version": "version-demo-01",
-            "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+            "text": "For Studio A, could you move the session to 18 January?"
           },
           "calendar": {
             "date": "2027-01-16",
             "coverage": "partial",
-            "source": "Calendar fictif"
+            "source": "Fictional calendar"
           },
           "staff": {
-            "text": "Une équipe attend une confirmation.",
+            "text": "A team is waiting for confirmation.",
             "role": "internal_context_only"
           },
           "task_system": {
@@ -333,9 +333,9 @@ window.DEMO = {
         }
       },
       {
-        "title": "Préparer un paquet borné",
+        "title": "Prepare a bounded packet",
         "state": "local",
-        "detail": "Le moteur réel limite chaque paquet client à 5 messages modifiés, 5 sujets et 10 messages de contexte, avec un plafond de 80 000 caractères.",
+        "detail": "The actual engine limits each client packet to 5 changed messages, 5 subjects and 10 context messages, with an 80,000-character ceiling.",
         "data": {
           "id": "packet-demo-01",
           "data": {
@@ -347,7 +347,7 @@ window.DEMO = {
               {
                 "id": "msg-demo-01",
                 "version": "version-demo-01",
-                "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+                "text": "For Studio A, could you move the session to 18 January?"
               }
             ],
             "context": [],
@@ -360,19 +360,19 @@ window.DEMO = {
         }
       },
       {
-        "title": "Autoriser le contenu exact",
+        "title": "Authorise the exact content",
         "state": "review",
-        "detail": "Dans le système réel, l’autorisation lie paquet, prompt et schéma, expire et ne vaut que pour une invocation. Ici : étape illustrative, aucun accès réseau.",
+        "detail": "In the actual system, authorisation binds the packet, prompt and schema, expires and permits one invocation. This illustrative stage makes no network request.",
         "data": {
-          "packet_digest": "d039cc8b108deb548d1b399b7ff38b4341e6e739dcb8110d1d3ccb8f19a101af",
+          "packet_digest": "33c94b7e4f2d4a91c34e7c3441aac6136e963586ebe641a5e8e9a8687d8b0c93",
           "scope": "fictional-demo-only",
           "provider_call": false
         }
       },
       {
-        "title": "Examiner une réponse structurée",
+        "title": "Inspect a structured response",
         "state": "fixture",
-        "detail": "Réponse écrite pour cette démonstration, pas générée par un modèle. L’IA réelle intervient ici pour l’interprétation sémantique.",
+        "detail": "A prewritten demonstration response, not model-generated. Actual AI performs semantic interpretation at this stage.",
         "data": {
           "packet_id": "packet-demo-01",
           "client": "client-demo-a",
@@ -384,78 +384,78 @@ window.DEMO = {
               "new_subject_title": null,
               "facts": [
                 {
-                  "text": "Une nouvelle date est demandée.",
+                  "text": "A new date is requested.",
                   "evidence_id": "msg-demo-01",
-                  "quote": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?",
+                  "quote": "For Studio A, could you move the session to 18 January?",
                   "version": "version-demo-01"
                 }
               ],
               "situation": null,
-              "proposed_next_step": "Faire confirmer le rattachement.",
+              "proposed_next_step": "Request confirmation of attribution.",
               "limits": [
-                "La demande ne prouve pas que le calendrier a été modifié."
+                "The request does not prove that the calendar was changed."
               ]
             }
           ]
         }
       },
       {
-        "title": "Vérifier les références",
+        "title": "Validate the references",
         "state": "validated",
-        "detail": "Exécution réelle du validateur extrait : couverture des messages, champs, identifiants, version et citation exacte. La justesse sémantique nécessite encore une revue.",
+        "detail": "The extracted validator actually runs: message coverage, fields, identifiers, versions and exact quotes. Semantic correctness still requires review.",
         "data": {
           "references_valid": true,
           "coverage_valid": true,
           "conclusions_status": "manual_semantic_review_required",
-          "response_hash": "daaaa17683732b518e34064e3d6b87a6bd02c6cc1dc113d46250395545c83959"
+          "response_hash": "8015f9419f20e62126ac46b3f5a5e5f203219e6c3e317ebbf4f6f413136d7157"
         }
       },
       {
-        "title": "Revoir avant import",
+        "title": "Review before import",
         "state": "review",
-        "detail": "Le format valide ne suffit pas : le rattachement et les conclusions sont revus. Cette étape est simulée dans la démo.",
+        "detail": "A valid format is insufficient: attribution and conclusions need review. This stage is simulated in the demo.",
         "data": {
           "semantic_review": "simulated",
           "attribution": "unresolved",
-          "human_followup": "Ouvert"
+          "human_followup": "Open"
         }
       },
       {
-        "title": "Conserver en attente",
+        "title": "Keep pending",
         "state": "blocked",
-        "detail": "Un contrôle empêche l’import. Le modèle réduit illustre la règle du moteur réel.",
+        "detail": "A check blocks the import. The reduced model illustrates the actual engine rule.",
         "data": {
           "reason": "Unresolved attribution remains pending",
           "new_imports": 0
         }
       }
     ],
-    "result": "Attribution à vérifier",
+    "result": "Attribution needs review",
     "imports": 0,
     "model_calls": 0,
     "simulated_responses": 1
   },
   "stale": {
-    "title": "La source a changé",
-    "intro": "Une nouvelle version arrive après préparation. Le résultat ancien ne peut pas être importé.",
+    "title": "The source has changed",
+    "intro": "A new version arrives after preparation. The old result cannot be imported.",
     "trace": [
       {
-        "title": "Collecter et conserver les versions",
+        "title": "Collect and preserve versions",
         "state": "local",
-        "detail": "Sources simulées en lecture seule. Chaque observation garde son origine et sa couverture.",
+        "detail": "Simulated read-only sources. Every observation retains its origin and coverage.",
         "data": {
           "message": {
             "id": "msg-demo-01",
             "version": "version-demo-01",
-            "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+            "text": "For Studio A, could you move the session to 18 January?"
           },
           "calendar": {
             "date": "2027-01-16",
             "coverage": "partial",
-            "source": "Calendar fictif"
+            "source": "Fictional calendar"
           },
           "staff": {
-            "text": "Une équipe attend une confirmation.",
+            "text": "A team is waiting for confirmation.",
             "role": "internal_context_only"
           },
           "task_system": {
@@ -465,9 +465,9 @@ window.DEMO = {
         }
       },
       {
-        "title": "Préparer un paquet borné",
+        "title": "Prepare a bounded packet",
         "state": "local",
-        "detail": "Le moteur réel limite chaque paquet client à 5 messages modifiés, 5 sujets et 10 messages de contexte, avec un plafond de 80 000 caractères.",
+        "detail": "The actual engine limits each client packet to 5 changed messages, 5 subjects and 10 context messages, with an 80,000-character ceiling.",
         "data": {
           "id": "packet-demo-01",
           "data": {
@@ -479,7 +479,7 @@ window.DEMO = {
               {
                 "id": "msg-demo-01",
                 "version": "version-demo-01",
-                "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+                "text": "For Studio A, could you move the session to 18 January?"
               }
             ],
             "context": [],
@@ -492,19 +492,19 @@ window.DEMO = {
         }
       },
       {
-        "title": "Autoriser le contenu exact",
+        "title": "Authorise the exact content",
         "state": "review",
-        "detail": "Dans le système réel, l’autorisation lie paquet, prompt et schéma, expire et ne vaut que pour une invocation. Ici : étape illustrative, aucun accès réseau.",
+        "detail": "In the actual system, authorisation binds the packet, prompt and schema, expires and permits one invocation. This illustrative stage makes no network request.",
         "data": {
-          "packet_digest": "d039cc8b108deb548d1b399b7ff38b4341e6e739dcb8110d1d3ccb8f19a101af",
+          "packet_digest": "33c94b7e4f2d4a91c34e7c3441aac6136e963586ebe641a5e8e9a8687d8b0c93",
           "scope": "fictional-demo-only",
           "provider_call": false
         }
       },
       {
-        "title": "Examiner une réponse structurée",
+        "title": "Inspect a structured response",
         "state": "fixture",
-        "detail": "Réponse écrite pour cette démonstration, pas générée par un modèle. L’IA réelle intervient ici pour l’interprétation sémantique.",
+        "detail": "A prewritten demonstration response, not model-generated. Actual AI performs semantic interpretation at this stage.",
         "data": {
           "packet_id": "packet-demo-01",
           "client": "client-demo-a",
@@ -516,78 +516,78 @@ window.DEMO = {
               "new_subject_title": null,
               "facts": [
                 {
-                  "text": "Une nouvelle date est demandée.",
+                  "text": "A new date is requested.",
                   "evidence_id": "msg-demo-01",
-                  "quote": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?",
+                  "quote": "For Studio A, could you move the session to 18 January?",
                   "version": "version-demo-01"
                 }
               ],
-              "situation": "Demande de changement de date, à recouper.",
-              "proposed_next_step": "Comparer avec les observations applicatives puis faire arbitrer.",
+              "situation": "Date-change request requiring crosschecks.",
+              "proposed_next_step": "Compare with application observations, then request a decision.",
               "limits": [
-                "La demande ne prouve pas que le calendrier a été modifié."
+                "The request does not prove that the calendar was changed."
               ]
             }
           ]
         }
       },
       {
-        "title": "Vérifier les références",
+        "title": "Validate the references",
         "state": "validated",
-        "detail": "Exécution réelle du validateur extrait : couverture des messages, champs, identifiants, version et citation exacte. La justesse sémantique nécessite encore une revue.",
+        "detail": "The extracted validator actually runs: message coverage, fields, identifiers, versions and exact quotes. Semantic correctness still requires review.",
         "data": {
           "references_valid": true,
           "coverage_valid": true,
           "conclusions_status": "manual_semantic_review_required",
-          "response_hash": "27d3431ce344e62925cdd65d248be25f285019fade22e7814893f298c2abf4b5"
+          "response_hash": "41da0a34289424ec964e5bf684fce8553773b161b25a7d457a3687472c0201f5"
         }
       },
       {
-        "title": "Revoir avant import",
+        "title": "Review before import",
         "state": "review",
-        "detail": "Le format valide ne suffit pas : le rattachement et les conclusions sont revus. Cette étape est simulée dans la démo.",
+        "detail": "A valid format is insufficient: attribution and conclusions need review. This stage is simulated in the demo.",
         "data": {
           "semantic_review": "simulated",
           "attribution": "reviewed",
-          "human_followup": "Ouvert"
+          "human_followup": "Open"
         }
       },
       {
-        "title": "Conserver en attente",
+        "title": "Keep pending",
         "state": "blocked",
-        "detail": "Un contrôle empêche l’import. Le modèle réduit illustre la règle du moteur réel.",
+        "detail": "A check blocks the import. The reduced model illustrates the actual engine rule.",
         "data": {
           "reason": "Source version changed",
           "new_imports": 0
         }
       }
     ],
-    "result": "Source modifiée : nouvelle revue requise",
+    "result": "Source changed: new review required",
     "imports": 0,
     "model_calls": 0,
     "simulated_responses": 1
   },
   "closed": {
-    "title": "Décision humaine préservée",
-    "intro": "Une nouvelle preuve concerne un sujet terminé. Elle propose une réouverture sans annuler la clôture.",
+    "title": "Human decision preserved",
+    "intro": "New evidence concerns a closed subject. It proposes reopening without overriding the closure.",
     "trace": [
       {
-        "title": "Collecter et conserver les versions",
+        "title": "Collect and preserve versions",
         "state": "local",
-        "detail": "Sources simulées en lecture seule. Chaque observation garde son origine et sa couverture.",
+        "detail": "Simulated read-only sources. Every observation retains its origin and coverage.",
         "data": {
           "message": {
             "id": "msg-demo-01",
             "version": "version-demo-01",
-            "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+            "text": "For Studio A, could you move the session to 18 January?"
           },
           "calendar": {
             "date": "2027-01-16",
             "coverage": "partial",
-            "source": "Calendar fictif"
+            "source": "Fictional calendar"
           },
           "staff": {
-            "text": "Une équipe attend une confirmation.",
+            "text": "A team is waiting for confirmation.",
             "role": "internal_context_only"
           },
           "task_system": {
@@ -597,9 +597,9 @@ window.DEMO = {
         }
       },
       {
-        "title": "Préparer un paquet borné",
+        "title": "Prepare a bounded packet",
         "state": "local",
-        "detail": "Le moteur réel limite chaque paquet client à 5 messages modifiés, 5 sujets et 10 messages de contexte, avec un plafond de 80 000 caractères.",
+        "detail": "The actual engine limits each client packet to 5 changed messages, 5 subjects and 10 context messages, with an 80,000-character ceiling.",
         "data": {
           "id": "packet-demo-01",
           "data": {
@@ -611,7 +611,7 @@ window.DEMO = {
               {
                 "id": "msg-demo-01",
                 "version": "version-demo-01",
-                "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+                "text": "For Studio A, could you move the session to 18 January?"
               }
             ],
             "context": [],
@@ -624,19 +624,19 @@ window.DEMO = {
         }
       },
       {
-        "title": "Autoriser le contenu exact",
+        "title": "Authorise the exact content",
         "state": "review",
-        "detail": "Dans le système réel, l’autorisation lie paquet, prompt et schéma, expire et ne vaut que pour une invocation. Ici : étape illustrative, aucun accès réseau.",
+        "detail": "In the actual system, authorisation binds the packet, prompt and schema, expires and permits one invocation. This illustrative stage makes no network request.",
         "data": {
-          "packet_digest": "d039cc8b108deb548d1b399b7ff38b4341e6e739dcb8110d1d3ccb8f19a101af",
+          "packet_digest": "33c94b7e4f2d4a91c34e7c3441aac6136e963586ebe641a5e8e9a8687d8b0c93",
           "scope": "fictional-demo-only",
           "provider_call": false
         }
       },
       {
-        "title": "Examiner une réponse structurée",
+        "title": "Inspect a structured response",
         "state": "fixture",
-        "detail": "Réponse écrite pour cette démonstration, pas générée par un modèle. L’IA réelle intervient ici pour l’interprétation sémantique.",
+        "detail": "A prewritten demonstration response, not model-generated. Actual AI performs semantic interpretation at this stage.",
         "data": {
           "packet_id": "packet-demo-01",
           "client": "client-demo-a",
@@ -648,94 +648,94 @@ window.DEMO = {
               "new_subject_title": null,
               "facts": [
                 {
-                  "text": "Une nouvelle date est demandée.",
+                  "text": "A new date is requested.",
                   "evidence_id": "msg-demo-01",
-                  "quote": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?",
+                  "quote": "For Studio A, could you move the session to 18 January?",
                   "version": "version-demo-01"
                 }
               ],
-              "situation": "Demande de changement de date, à recouper.",
-              "proposed_next_step": "Comparer avec les observations applicatives puis faire arbitrer.",
+              "situation": "Date-change request requiring crosschecks.",
+              "proposed_next_step": "Compare with application observations, then request a decision.",
               "limits": [
-                "La demande ne prouve pas que le calendrier a été modifié."
+                "The request does not prove that the calendar was changed."
               ]
             }
           ]
         }
       },
       {
-        "title": "Vérifier les références",
+        "title": "Validate the references",
         "state": "validated",
-        "detail": "Exécution réelle du validateur extrait : couverture des messages, champs, identifiants, version et citation exacte. La justesse sémantique nécessite encore une revue.",
+        "detail": "The extracted validator actually runs: message coverage, fields, identifiers, versions and exact quotes. Semantic correctness still requires review.",
         "data": {
           "references_valid": true,
           "coverage_valid": true,
           "conclusions_status": "manual_semantic_review_required",
-          "response_hash": "27d3431ce344e62925cdd65d248be25f285019fade22e7814893f298c2abf4b5"
+          "response_hash": "41da0a34289424ec964e5bf684fce8553773b161b25a7d457a3687472c0201f5"
         }
       },
       {
-        "title": "Revoir avant import",
+        "title": "Review before import",
         "state": "review",
-        "detail": "Le format valide ne suffit pas : le rattachement et les conclusions sont revus. Cette étape est simulée dans la démo.",
+        "detail": "A valid format is insufficient: attribution and conclusions need review. This stage is simulated in the demo.",
         "data": {
           "semantic_review": "simulated",
           "attribution": "reviewed",
-          "human_followup": "Terminé"
+          "human_followup": "Closed"
         }
       },
       {
-        "title": "Importer avec un reçu",
+        "title": "Import with a receipt",
         "state": "local",
-        "detail": "Le moteur réel persiste résultat, reçu et reprise dans une transaction. Cette démo utilise un petit registre en mémoire.",
+        "detail": "The actual engine persists the result, receipt and checkpoint in one transaction. This demo uses a small in-memory registry.",
         "data": {
           "receipt": "receipt-demo-01",
           "records": 1,
-          "human_state": "Terminé",
+          "human_state": "Closed",
           "reopening_proposal": true
         }
       },
       {
-        "title": "Recouper et restituer",
+        "title": "Crosscheck and report",
         "state": "partial",
-        "detail": "Une demande ne prouve pas son exécution. La date observée reste distincte de la date demandée. La couverture partielle reste visible.",
+        "detail": "A request does not prove execution. Observed and requested dates remain distinct. Partial coverage stays visible.",
         "data": {
           "requested_date": "2027-01-18",
           "observed_date": "2027-01-16",
-          "control": "À vérifier — couverture partielle",
+          "control": "Needs review — partial coverage",
           "external_writes": 0,
-          "human_state": "Terminé",
-          "content_stock": "Illustration seulement — pas de calcul de stock dans ce scénario",
+          "human_state": "Closed",
+          "content_stock": "Illustration only — no stock calculation in this scenario",
           "work_delivery": "not_demonstrated"
         }
       }
     ],
-    "result": "Réouverture proposée, clôture conservée",
+    "result": "Reopening proposed; closure preserved",
     "imports": 1,
     "model_calls": 0,
     "simulated_responses": 1
   },
   "replay": {
-    "title": "Rejouer sans dupliquer",
-    "intro": "Une réponse perdue côté interface ne justifie pas une deuxième analyse ni un deuxième import.",
+    "title": "Replay without duplication",
+    "intro": "A response lost in the interface does not justify a second analysis or import.",
     "trace": [
       {
-        "title": "Collecter et conserver les versions",
+        "title": "Collect and preserve versions",
         "state": "local",
-        "detail": "Sources simulées en lecture seule. Chaque observation garde son origine et sa couverture.",
+        "detail": "Simulated read-only sources. Every observation retains its origin and coverage.",
         "data": {
           "message": {
             "id": "msg-demo-01",
             "version": "version-demo-01",
-            "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+            "text": "For Studio A, could you move the session to 18 January?"
           },
           "calendar": {
             "date": "2027-01-16",
             "coverage": "partial",
-            "source": "Calendar fictif"
+            "source": "Fictional calendar"
           },
           "staff": {
-            "text": "Une équipe attend une confirmation.",
+            "text": "A team is waiting for confirmation.",
             "role": "internal_context_only"
           },
           "task_system": {
@@ -745,9 +745,9 @@ window.DEMO = {
         }
       },
       {
-        "title": "Préparer un paquet borné",
+        "title": "Prepare a bounded packet",
         "state": "local",
-        "detail": "Le moteur réel limite chaque paquet client à 5 messages modifiés, 5 sujets et 10 messages de contexte, avec un plafond de 80 000 caractères.",
+        "detail": "The actual engine limits each client packet to 5 changed messages, 5 subjects and 10 context messages, with an 80,000-character ceiling.",
         "data": {
           "id": "packet-demo-01",
           "data": {
@@ -759,7 +759,7 @@ window.DEMO = {
               {
                 "id": "msg-demo-01",
                 "version": "version-demo-01",
-                "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+                "text": "For Studio A, could you move the session to 18 January?"
               }
             ],
             "context": [],
@@ -772,19 +772,19 @@ window.DEMO = {
         }
       },
       {
-        "title": "Autoriser le contenu exact",
+        "title": "Authorise the exact content",
         "state": "review",
-        "detail": "Dans le système réel, l’autorisation lie paquet, prompt et schéma, expire et ne vaut que pour une invocation. Ici : étape illustrative, aucun accès réseau.",
+        "detail": "In the actual system, authorisation binds the packet, prompt and schema, expires and permits one invocation. This illustrative stage makes no network request.",
         "data": {
-          "packet_digest": "d039cc8b108deb548d1b399b7ff38b4341e6e739dcb8110d1d3ccb8f19a101af",
+          "packet_digest": "33c94b7e4f2d4a91c34e7c3441aac6136e963586ebe641a5e8e9a8687d8b0c93",
           "scope": "fictional-demo-only",
           "provider_call": false
         }
       },
       {
-        "title": "Examiner une réponse structurée",
+        "title": "Inspect a structured response",
         "state": "fixture",
-        "detail": "Réponse écrite pour cette démonstration, pas générée par un modèle. L’IA réelle intervient ici pour l’interprétation sémantique.",
+        "detail": "A prewritten demonstration response, not model-generated. Actual AI performs semantic interpretation at this stage.",
         "data": {
           "packet_id": "packet-demo-01",
           "client": "client-demo-a",
@@ -796,103 +796,103 @@ window.DEMO = {
               "new_subject_title": null,
               "facts": [
                 {
-                  "text": "Une nouvelle date est demandée.",
+                  "text": "A new date is requested.",
                   "evidence_id": "msg-demo-01",
-                  "quote": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?",
+                  "quote": "For Studio A, could you move the session to 18 January?",
                   "version": "version-demo-01"
                 }
               ],
-              "situation": "Demande de changement de date, à recouper.",
-              "proposed_next_step": "Comparer avec les observations applicatives puis faire arbitrer.",
+              "situation": "Date-change request requiring crosschecks.",
+              "proposed_next_step": "Compare with application observations, then request a decision.",
               "limits": [
-                "La demande ne prouve pas que le calendrier a été modifié."
+                "The request does not prove that the calendar was changed."
               ]
             }
           ]
         }
       },
       {
-        "title": "Vérifier les références",
+        "title": "Validate the references",
         "state": "validated",
-        "detail": "Exécution réelle du validateur extrait : couverture des messages, champs, identifiants, version et citation exacte. La justesse sémantique nécessite encore une revue.",
+        "detail": "The extracted validator actually runs: message coverage, fields, identifiers, versions and exact quotes. Semantic correctness still requires review.",
         "data": {
           "references_valid": true,
           "coverage_valid": true,
           "conclusions_status": "manual_semantic_review_required",
-          "response_hash": "27d3431ce344e62925cdd65d248be25f285019fade22e7814893f298c2abf4b5"
+          "response_hash": "41da0a34289424ec964e5bf684fce8553773b161b25a7d457a3687472c0201f5"
         }
       },
       {
-        "title": "Revoir avant import",
+        "title": "Review before import",
         "state": "review",
-        "detail": "Le format valide ne suffit pas : le rattachement et les conclusions sont revus. Cette étape est simulée dans la démo.",
+        "detail": "A valid format is insufficient: attribution and conclusions need review. This stage is simulated in the demo.",
         "data": {
           "semantic_review": "simulated",
           "attribution": "reviewed",
-          "human_followup": "Ouvert"
+          "human_followup": "Open"
         }
       },
       {
-        "title": "Importer avec un reçu",
+        "title": "Import with a receipt",
         "state": "local",
-        "detail": "Le moteur réel persiste résultat, reçu et reprise dans une transaction. Cette démo utilise un petit registre en mémoire.",
+        "detail": "The actual engine persists the result, receipt and checkpoint in one transaction. This demo uses a small in-memory registry.",
         "data": {
           "receipt": "receipt-demo-01",
           "records": 1,
-          "human_state": "Ouvert",
+          "human_state": "Open",
           "reopening_proposal": false
         }
       },
       {
-        "title": "Rejouer le même import",
+        "title": "Replay the same import",
         "state": "local",
-        "detail": "Le reçu existant est renvoyé. Aucun nouvel enregistrement et aucune nouvelle analyse.",
+        "detail": "The existing receipt is returned. No new record and no additional analysis.",
         "data": {
           "status": "replayed",
           "records": 1
         }
       },
       {
-        "title": "Recouper et restituer",
+        "title": "Crosscheck and report",
         "state": "partial",
-        "detail": "Une demande ne prouve pas son exécution. La date observée reste distincte de la date demandée. La couverture partielle reste visible.",
+        "detail": "A request does not prove execution. Observed and requested dates remain distinct. Partial coverage stays visible.",
         "data": {
           "requested_date": "2027-01-18",
           "observed_date": "2027-01-16",
-          "control": "À vérifier — couverture partielle",
+          "control": "Needs review — partial coverage",
           "external_writes": 0,
-          "human_state": "Ouvert",
-          "content_stock": "Illustration seulement — pas de calcul de stock dans ce scénario",
+          "human_state": "Open",
+          "content_stock": "Illustration only — no stock calculation in this scenario",
           "work_delivery": "not_demonstrated"
         }
       }
     ],
-    "result": "Import unique et suivi à vérifier",
+    "result": "Single import; follow-up needs review",
     "imports": 1,
     "model_calls": 0,
     "simulated_responses": 1
   },
   "quota": {
-    "title": "Collecte partielle",
-    "intro": "Une source ne répond pas. Le bilan reste partiel et conserve la date du dernier état connu.",
+    "title": "Partial collection",
+    "intro": "One source is unavailable. Reporting stays partial and retains the date of the last known state.",
     "trace": [
       {
-        "title": "Collecter et conserver les versions",
+        "title": "Collect and preserve versions",
         "state": "local",
-        "detail": "Sources simulées en lecture seule. Chaque observation garde son origine et sa couverture.",
+        "detail": "Simulated read-only sources. Every observation retains its origin and coverage.",
         "data": {
           "message": {
             "id": "msg-demo-01",
             "version": "version-demo-01",
-            "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+            "text": "For Studio A, could you move the session to 18 January?"
           },
           "calendar": {
             "date": "2027-01-16",
             "coverage": "partial",
-            "source": "Calendar fictif"
+            "source": "Fictional calendar"
           },
           "staff": {
-            "text": "Une équipe attend une confirmation.",
+            "text": "A team is waiting for confirmation.",
             "role": "internal_context_only"
           },
           "task_system": {
@@ -902,9 +902,9 @@ window.DEMO = {
         }
       },
       {
-        "title": "Préparer un paquet borné",
+        "title": "Prepare a bounded packet",
         "state": "local",
-        "detail": "Le moteur réel limite chaque paquet client à 5 messages modifiés, 5 sujets et 10 messages de contexte, avec un plafond de 80 000 caractères.",
+        "detail": "The actual engine limits each client packet to 5 changed messages, 5 subjects and 10 context messages, with an 80,000-character ceiling.",
         "data": {
           "id": "packet-demo-01",
           "data": {
@@ -916,7 +916,7 @@ window.DEMO = {
               {
                 "id": "msg-demo-01",
                 "version": "version-demo-01",
-                "text": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?"
+                "text": "For Studio A, could you move the session to 18 January?"
               }
             ],
             "context": [],
@@ -929,19 +929,19 @@ window.DEMO = {
         }
       },
       {
-        "title": "Autoriser le contenu exact",
+        "title": "Authorise the exact content",
         "state": "review",
-        "detail": "Dans le système réel, l’autorisation lie paquet, prompt et schéma, expire et ne vaut que pour une invocation. Ici : étape illustrative, aucun accès réseau.",
+        "detail": "In the actual system, authorisation binds the packet, prompt and schema, expires and permits one invocation. This illustrative stage makes no network request.",
         "data": {
-          "packet_digest": "d039cc8b108deb548d1b399b7ff38b4341e6e739dcb8110d1d3ccb8f19a101af",
+          "packet_digest": "33c94b7e4f2d4a91c34e7c3441aac6136e963586ebe641a5e8e9a8687d8b0c93",
           "scope": "fictional-demo-only",
           "provider_call": false
         }
       },
       {
-        "title": "Examiner une réponse structurée",
+        "title": "Inspect a structured response",
         "state": "fixture",
-        "detail": "Réponse écrite pour cette démonstration, pas générée par un modèle. L’IA réelle intervient ici pour l’interprétation sémantique.",
+        "detail": "A prewritten demonstration response, not model-generated. Actual AI performs semantic interpretation at this stage.",
         "data": {
           "packet_id": "packet-demo-01",
           "client": "client-demo-a",
@@ -953,69 +953,69 @@ window.DEMO = {
               "new_subject_title": null,
               "facts": [
                 {
-                  "text": "Une nouvelle date est demandée.",
+                  "text": "A new date is requested.",
                   "evidence_id": "msg-demo-01",
-                  "quote": "Pour le dossier Atelier A, pouvez-vous déplacer la séance au 18 janvier ?",
+                  "quote": "For Studio A, could you move the session to 18 January?",
                   "version": "version-demo-01"
                 }
               ],
-              "situation": "Demande de changement de date, à recouper.",
-              "proposed_next_step": "Comparer avec les observations applicatives puis faire arbitrer.",
+              "situation": "Date-change request requiring crosschecks.",
+              "proposed_next_step": "Compare with application observations, then request a decision.",
               "limits": [
-                "La demande ne prouve pas que le calendrier a été modifié."
+                "The request does not prove that the calendar was changed."
               ]
             }
           ]
         }
       },
       {
-        "title": "Vérifier les références",
+        "title": "Validate the references",
         "state": "validated",
-        "detail": "Exécution réelle du validateur extrait : couverture des messages, champs, identifiants, version et citation exacte. La justesse sémantique nécessite encore une revue.",
+        "detail": "The extracted validator actually runs: message coverage, fields, identifiers, versions and exact quotes. Semantic correctness still requires review.",
         "data": {
           "references_valid": true,
           "coverage_valid": true,
           "conclusions_status": "manual_semantic_review_required",
-          "response_hash": "27d3431ce344e62925cdd65d248be25f285019fade22e7814893f298c2abf4b5"
+          "response_hash": "41da0a34289424ec964e5bf684fce8553773b161b25a7d457a3687472c0201f5"
         }
       },
       {
-        "title": "Revoir avant import",
+        "title": "Review before import",
         "state": "review",
-        "detail": "Le format valide ne suffit pas : le rattachement et les conclusions sont revus. Cette étape est simulée dans la démo.",
+        "detail": "A valid format is insufficient: attribution and conclusions need review. This stage is simulated in the demo.",
         "data": {
           "semantic_review": "simulated",
           "attribution": "reviewed",
-          "human_followup": "Ouvert"
+          "human_followup": "Open"
         }
       },
       {
-        "title": "Importer avec un reçu",
+        "title": "Import with a receipt",
         "state": "local",
-        "detail": "Le moteur réel persiste résultat, reçu et reprise dans une transaction. Cette démo utilise un petit registre en mémoire.",
+        "detail": "The actual engine persists the result, receipt and checkpoint in one transaction. This demo uses a small in-memory registry.",
         "data": {
           "receipt": "receipt-demo-01",
           "records": 1,
-          "human_state": "Ouvert",
+          "human_state": "Open",
           "reopening_proposal": false
         }
       },
       {
-        "title": "Recouper et restituer",
+        "title": "Crosscheck and report",
         "state": "partial",
-        "detail": "Une demande ne prouve pas son exécution. La date observée reste distincte de la date demandée. La couverture partielle reste visible.",
+        "detail": "A request does not prove execution. Observed and requested dates remain distinct. Partial coverage stays visible.",
         "data": {
           "requested_date": "2027-01-18",
           "observed_date": "2027-01-16",
-          "control": "À vérifier — couverture partielle",
+          "control": "Needs review — partial coverage",
           "external_writes": 0,
-          "human_state": "Ouvert",
-          "content_stock": "Dernier reçu conservé, source bloquée",
+          "human_state": "Open",
+          "content_stock": "Last receipt retained; source blocked",
           "work_delivery": "not_demonstrated"
         }
       }
     ],
-    "result": "Bilan partiel, limites visibles",
+    "result": "Partial report with visible limits",
     "imports": 1,
     "model_calls": 0,
     "simulated_responses": 1

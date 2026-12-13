@@ -16,7 +16,7 @@ class ContractTests(unittest.TestCase):
   p,r=fixture();r['reviews']=[]
   with self.assertRaises(ValueError):validate_response(p,r)
  def test_human_field_rejected(self):
-  p,r=fixture();r['reviews'][0]['human_state']='Terminé'
+  p,r=fixture();r['reviews'][0]['human_state']='Closed'
   with self.assertRaises(ValueError):validate_response(p,r)
  def test_ambiguous_cannot_borrow_subject(self):
   p,r=fixture();r['reviews'][0]['classification']='client_attribution_uncertain'
@@ -37,7 +37,7 @@ class HarnessTests(unittest.TestCase):
   with self.assertRaises(ValueError):db.commit(p,r,True,'version-demo-01')
  def test_closed_stays_closed(self):
   p,r=fixture();db=DemoRegistry(True);db.commit(p,r,True,'version-demo-01')
-  self.assertEqual(db.human_state,'Terminé');self.assertTrue(db.reopening)
+  self.assertEqual(db.human_state,'Closed');self.assertTrue(db.reopening)
  def test_review_required(self):
   p,r=fixture()
   with self.assertRaises(ValueError):DemoRegistry().commit(p,r,False,'version-demo-01')
