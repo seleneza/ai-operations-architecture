@@ -1,0 +1,46 @@
+{
+  "inspection_date": "2026-12-13",
+  "note": "Private source paths replaced by neutral module aliases. Function bodies preserved; runtime and fixtures are new. No original operational files included.",
+  "functions": [
+    {
+      "source_alias": "client-engine/contract.py",
+      "function": "schema",
+      "source_lines": [
+        5,
+        9
+      ],
+      "sha256": "b44e9491fbe6e6dd4db93fae5ea80174632db84a434ee96f2e7244a816ea30ae",
+      "status": "verbatim function body"
+    },
+    {
+      "source_alias": "client-engine/contract.py",
+      "function": "validate",
+      "source_lines": [
+        11,
+        21
+      ],
+      "sha256": "8cec695357cb292b6aa6b5b01833d060f4dd12fe11d22d08bc852b8cdb2ce79c",
+      "status": "verbatim function body"
+    },
+    {
+      "source_alias": "client-engine/contract.py",
+      "function": "validate_response",
+      "source_lines": [
+        22,
+        37
+      ],
+      "sha256": "3cd98b3a6232d21b378c4826d7abb2d4b873285c0db263e80a8f3adaf31ddb4c",
+      "status": "verbatim function body"
+    },
+    {
+      "source_alias": "client-engine/selection.py",
+      "function": "plan_bounded_batches",
+      "source_lines": [
+        101,
+        120
+      ],
+      "sha256": "8181cb07a439fc826a71ab07ea0ee8637f0d08bb366887ec10de61cfffbf6114",
+      "status": "verbatim function body"
+    }
+  ]
+}
