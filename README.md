@@ -1,8 +1,14 @@
 # AI-Assisted Operations Architecture
 
+## Operational purpose and my role
+
+**Coordinating operational follow-through with selective AI and human control.**
+
+I defined the information structure, responsibilities, validation rules and review workflow, then iterated on the implementation with AI assistance. The aim is to help leaders and teams reconcile scattered updates, identify what needs attention and retain control over decisions. I report approximately 20% less time spent on these operations in my own use; the fictional demo is not an independent benchmark.
+
 **From fragmented operational information to an evidence-backed shared view, with targeted AI interpretation and explicit human decisions.**
 
-Private portfolio draft for review. Public release is pending owner approval.
+Public portfolio case study with fictional data and isolated source excerpts.
 
 ![Fictional architecture demonstration](screenshots/english-overview.png)
 
@@ -10,9 +16,13 @@ Private portfolio draft for review. Public release is pending owner approval.
 
 Messages, task updates, calendars and meeting notes can describe the same operational subject while disagreeing about its status. A useful system must preserve sources, identify changes, keep decisions separate from interpretation and make missing coverage visible.
 
-My contribution was defining the operational requirements, information structure, agent responsibilities, validation rules and review workflow, then iterating on the implementation with AI assistance. This case study presents the architecture found in the actual project, rather than claiming that every module is an autonomous AI agent or that I manually wrote every line.
+This case study presents the architecture found in the actual project, rather than claiming that every module is an autonomous AI agent or that I manually wrote every line.
 
-## Explore locally
+## Explore the demonstration
+
+[Interactive demo](https://seleneza.github.io/ai-operations-architecture/demo/) · [All case studies](https://github.com/seleneza)
+
+### Run locally
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -65,4 +75,4 @@ The coordinator task orchestrates connector reads and model calls. Local scripts
 
 The original system can transmit an explicitly authorized packet to a model provider. Local storage does not imply local-only inference. The standalone demonstration makes no such calls. Mechanical citation validation does not establish semantic correctness. Authorization records are local attestations, not cryptographic human authentication. Client filters are not operating-system isolation.
 
-This study claims neither measured time savings nor monetary savings. Historical client counts, real names, contacts, messages, internal links, operational databases, credentials and private filesystem paths are excluded. The source inspection occurred on 13 December 2026; it does not establish that all collectors are currently running or that automatic delivery into existing conversations works.
+**Reported operational outcome:** Reduced my time spent on operations by approximately 20%. Reported from my own operational use; not independently benchmarked by this fictional demo. No monetary savings are claimed. Historical client counts, real names, contacts, messages, internal links, operational databases, credentials and private filesystem paths are excluded. The source inspection occurred on 13 December 2026; it does not establish that all collectors are currently running or that automatic delivery into existing conversations works.
